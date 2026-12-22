@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somenko Wear — магазин одежды</title>
+<style>
+  :root{
+    --ink:#2B2628; --accent:#B85C7A; --bg:#FAF5F3; --card:#fff; --muted:#8A7C80; --line:#E8DEE2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{padding:26px 24px 10px;background:linear-gradient(135deg,#F6EDEA,#F0DFDA)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1120px;margin:0 auto}
+  .logo{font-size:34px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .cart{margin-top:8px;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:22px;padding:7px 16px;cursor:pointer}
+  nav{display:flex;justify-content:center;gap:20px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:4px 2px}
+  nav a:hover{color:var(--accent)}
+  main{max-width:1120px;margin:0 auto;padding:26px 20px 60px}
+  h1{font-size:32px;margin-bottom:6px;text-align:center}
+  .sub{text-align:center;color:var(--muted);margin-bottom:26px;font-size:16px}
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .filters button{font-family:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 18px;cursor:pointer;color:var(--ink)}
+  .filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(184,92,122,.10);display:flex;flex-direction:column}
+  .thumb{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(150deg,#EFD8DE,#E2C4C9)}
+  .card .body{padding:16px 16px 20px;display:flex;flex-direction:column;flex:1}
+  .tag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
+  .card h3{font-size:17px;margin-bottom:4px}
+  .desc{font-size:13px;color:var(--muted);flex:1;margin-bottom:12px}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .price{font-weight:700;font-size:18px;color:var(--ink)}
+  .add{font-family:inherit;font-size:13px;font-weight:700;border:none;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--accent);color:#fff}
+  .add:hover{filter:brightness(1.06)}
+  section{margin-bottom:44px}
+  h2{font-size:23px;margin-bottom:14px;border-left:5px solid var(--accent);padding-left:12px}
+  .about,.contacts{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(184,92,122,.10)}
+  .about p{margin-bottom:10px}
+  .contacts .row2{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .contacts .row2 div{text-align:center}
+  footer{background:#2B2628;color:#E7DBDC;text-align:center;padding:24px 20px;font-size:14px}
+  footer .name{color:#fff;font-weight:700}
+  #cartCount{font-weight:800;color:var(--accent)}
+  @media (max-width:560px){
+    .logo{font-size:28px}
+    h1{font-size:26px}
+    nav{gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">Somenko<span>·</span>Wear</div>
+    <button class="cart" onclick="toggleCart()">🛒 Корзина: <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<nav>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">О магазине</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<main>
+  <h1>Одежда на каждый день</h1>
+  <div class="sub">Базовые вещи из хлопка и трикотажа — размерная сетка 40–52, примерка при доставке</div>
+
+  <section id="catalog">
+    <h2>Каталог</h2>
+    <div class="filters" id="filters">
+      <button data-cat="all" class="active" onclick="filterCat('all')">Всё</button>
+      <button data-cat="tops" onclick="filterCat('tops')">Верх</button>
+      <button data-cat="bottoms" onclick="filterCat('bottoms')">Низ</button>
+      <button data-cat="dresses" onclick="filterCat('dresses')">Платья</button>
+      <button data-cat="accessories" onclick="filterCat('accessories')">Аксессуары</button>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+  </section>
+
+  <section id="about">
+    <h2>О магазине</h2>
+    <div class="about">
+      <p><strong>Соменко Елизавета</strong> — основатель и автор подбора: 3 года собираю капсульные коллекции из турецкого и узбекского хлопка, проверяю каждую партию на катышки и усадку до стирки.</p>
+      <p>Отшиваем малыми сериями по 30–60 единиц: вещи не «сгорают» на солнце после месяца носки, швы не ведёт после первой стирки. Замеряем по факту, а не по бирке — размер 44 у нас это 44.</p>
+      <p>Возврат 14 дней без вопросов, обмен размера — за наш счёт. Доставка СДЭКом и Почтой по всей России.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <div class="contacts">
+      <p style="text-align:center">Telegram и WhatsApp отвечаем 9:00–21:00 МСК, без выходных.</p>
+      <div class="row2">
+        <div><strong>Telegram</strong><br>@somenko_wear</div>
+        <div><strong>Почта</strong><br>hello@somenko-wear.ru</div>
+        <div><strong>Адрес</strong><br>Москва, ул. Пятницкая, 42, студия 3</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="name">Соменко Елизавета</div>
+  <div>© 2026 · Somenko Wear · Сайт сделан вручную на HTML, CSS и JavaScript</div>
+</footer>
+
+<script>
+const catalog = [
+  {id:1, cat:"tops", name:"Оверсайз-футболка «Базовая»", price:1890, emoji:"👕", desc:"Хлопок 100%, плотность 180 г/м². Чёрный, белый, молочный. Размеры 40–52."},
+  {id:2, cat:"tops", name:"Лонгслив с широким рукавом", price:2290, emoji:"🧵", desc:"Вискоза 95%, эластан 5%. Не вытягивается на локтях."},
+  {id:3, cat:"tops", name:"Свитер фактурной вязки", price:4490, emoji:"🧶", desc:"Шерсть 70%, акрил 30%. Ручная стирка 30°."},
+  {id:4, cat:"bottoms", name:"Прямые брюки со стрелкой", price:3890, emoji:"👖", desc:"Костюмная ткань, не мнутся за 8 часов. Рост 164–176."},
+  {id:5, cat:"bottoms", name:"Джинсы прямые, высокая посадка", price:3490, emoji:"🌊", desc:"Хлопок 98%, стрейч 2%. Не красят бёдра."},
+  {id:6, cat:"bottoms", name:"Юбка миди со складкой", price:2690, emoji:"🧵", desc:"Твид, подкладка вискоза. Длина 80 см."},
+  {id:7, cat:"dresses", name:"Платье-рубашка «День»", price:3290, emoji:"👗", desc:"Поплин, пояс в комплекте. 3 цвета."},
+  {id:8, cat:"dresses", name:"Вечернее платье на запах", price:5490, emoji:"✨", desc:"Шёлк-вискоза, регулируемый запах. Размеры 40–48."},
+  {id:9, cat:"dresses", name:"Трикотажное платье-миди", price:2990, emoji:"🧶", desc:"Плотный трикотаж 320 г/м². Не просвечивает."},
+  {id:10, cat:"accessories", name:"Шерстяной шарф", price:1490, emoji:"🧣", desc:"180×30 см, кисти. Серый, графит, бордо."},
+  {id:11, cat:"accessories", name:"Кепка из денима", price:990, emoji:"🧢", desc:"Хлопок, металлический регулятор."},
+  {id:12, cat:"accessories", name:"Сумка-шоппер", price:1290, emoji:"🛍", desc:"Хлопок 320 г/м², карман внутри. 3 принта."}
+];
+
+let cart = {};
+let currentCat = "all";
+
+function renderCatalog(){
+  const grid = document.getElementById("catalogGrid");
+  grid.innerHTML = "";
+  const items = currentCat === "all" ? catalog : catalog.filter(i => i.cat === currentCat);
+  items.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="thumb">' + it.emoji + '</div>' +
+      '<div class="body">' +
+        '<div class="tag">' + catLabel(it.cat) + '</div>' +
+        '<h3>' + it.name + '</h3>' +
+        '<div class="desc">' + it.desc + '</div>' +
+        '<div class="row"><span class="price">' + it.price.toLocaleString("ru-RU") + " ₽</span>" +
+        '<button class="add" onclick="addToCart(' + it.id + ')">В корзину</button></div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function catLabel(c){
+  return {tops:"Верх", bottoms:"Низ", dresses:"Платья", accessories:"Аксессуары"}[c] || c;
+}
+
+function filterCat(cat){
+  currentCat = cat;
+  document.querySelectorAll(".filters button").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+  renderCatalog();
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartBadge();
+}
+
+function toggleCart(){
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  const items = Object.entries(cart).map(([id,q]) => catalog.find(i=>i.id===+id).name + " × " + q).join("\n");
+  alert(total === 0 ? "Корзина пуста — добавьте вещи из каталога." : "Корзина (" + total + " шт.):\n" + items);
+}
+
+function updateCartBadge(){
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById("cartCount").textContent = total;
+}
+
+renderCatalog();
+</script>
+</body>
+</html>
